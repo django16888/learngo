@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package chat.v1;
+
+option go_package = "github.com/django16888/learngo/api/chatpb;chatpb";
+
+service ChatService {
+  // Chat demonstrates bidirectional streaming:
+  // both client and server can continuously send messages.
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+message ChatMessage {
+  string user = 1;
+  string text = 2;
+  int64 sent_at_unix = 3;
+}
